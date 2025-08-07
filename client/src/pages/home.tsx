@@ -95,8 +95,24 @@ const LivePurchaseNotification = () => {
 const EBookPreviewCarousel = () => {
   const [emblaRef, emblaApi] = useEmblaCarousel({ 
     loop: true,
-    align: 'center'
+    align: 'center',
+    dragFree: true,
+    containScroll: 'trimSnaps'
   });
+
+  useEffect(() => {
+    if (!emblaApi) return;
+
+    const autoScroll = () => {
+      if (emblaApi) {
+        emblaApi.scrollNext();
+      }
+    };
+
+    const interval = setInterval(autoScroll, 3000); // Auto-scroll every 3 seconds
+
+    return () => clearInterval(interval);
+  }, [emblaApi]);
 
   const recipes = [
     {
@@ -246,8 +262,24 @@ const GiftsCarousel = () => {
 const TestimonialsCarousel = () => {
   const [emblaRef, emblaApi] = useEmblaCarousel({ 
     loop: true,
-    align: 'center'
+    align: 'center',
+    dragFree: true,
+    containScroll: 'trimSnaps'
   });
+
+  useEffect(() => {
+    if (!emblaApi) return;
+
+    const autoScroll = () => {
+      if (emblaApi) {
+        emblaApi.scrollNext();
+      }
+    };
+
+    const interval = setInterval(autoScroll, 4000); // Auto-scroll every 4 seconds (slightly different from eBook carousel)
+
+    return () => clearInterval(interval);
+  }, [emblaApi]);
 
   const testimonials = [
     {
