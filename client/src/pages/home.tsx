@@ -402,7 +402,7 @@ const CountdownTimer = () => {
           // Reset timer when it reaches zero to keep it going
           hours = 3;
           minutes = 42;
-          seconds = 39;
+          seconds = 30;
         }
         
         return { hours, minutes, seconds };
@@ -765,7 +765,10 @@ export default function Home() {
                 You save <span className="font-bold text-green-600">$177.10</span> and get immediate access to content that can transform your baby's feeding!
               </p>
               
-              <Button className="w-full bg-coral hover:bg-coral-dark text-white font-bold py-4 px-6 rounded-xl text-lg transition-colors duration-300 shadow-lg mb-4 cta-button">
+              <Button 
+                onClick={() => window.open('https://46y0nh-p1.myshopify.com/cart/42475982258243:1', '_blank')}
+                className="w-full bg-coral hover:bg-coral-dark text-white font-bold py-4 px-6 rounded-xl text-lg transition-colors duration-300 shadow-lg mb-4 cta-button"
+              >
                 <Heart className="inline w-5 h-5 mr-2" />
                 <span className="hidden sm:inline">I WANT THE RECIPES NOW!</span>
                 <span className="sm:hidden">GET RECIPES NOW!</span>
@@ -837,7 +840,7 @@ export default function Home() {
           
           <div className="mt-12">
             <Button 
-              onClick={scrollToOffer}
+              onClick={() => window.open('https://46y0nh-p1.myshopify.com/cart/42475982258243:1', '_blank')}
               className="bg-coral hover:bg-coral-dark text-white font-bold py-4 px-8 rounded-xl text-lg transition-colors duration-300 shadow-lg cta-button w-full sm:w-auto"
             >
               <span className="hidden sm:inline">START TRANSFORMING YOUR BABY'S FEEDING</span>
