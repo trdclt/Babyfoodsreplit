@@ -333,9 +333,9 @@ const TestimonialsCarousel = () => {
 
 const CountdownTimer = () => {
   const [time, setTime] = useState({
-    hours: 13,
-    minutes: 54,
-    seconds: 11
+    hours: 3,
+    minutes: 42,
+    seconds: 39
   });
 
   useEffect(() => {
@@ -352,6 +352,11 @@ const CountdownTimer = () => {
           hours--;
           minutes = 59;
           seconds = 59;
+        } else {
+          // Reset timer when it reaches zero to keep it going
+          hours = 3;
+          minutes = 42;
+          seconds = 39;
         }
         
         return { hours, minutes, seconds };
@@ -362,15 +367,36 @@ const CountdownTimer = () => {
   }, []);
 
   return (
-    <div className="flex justify-center gap-4 text-white">
-      <div className="bg-coral text-white px-3 py-1 rounded font-bold text-lg">
-        {String(time.hours).padStart(2, '0')}
+    <div className="flex justify-center items-center gap-2 text-white">
+      <div className="bg-black bg-opacity-60 rounded-lg px-4 py-3 min-w-[60px] text-center">
+        <div className="text-2xl font-bold leading-none">
+          {String(time.hours).padStart(2, '0')}
+        </div>
+        <div className="text-xs uppercase tracking-wider opacity-80 mt-1">
+          Hours
+        </div>
       </div>
-      <div className="bg-coral text-white px-3 py-1 rounded font-bold text-lg">
-        {String(time.minutes).padStart(2, '0')}
+      
+      <div className="text-2xl font-bold text-white animate-pulse">:</div>
+      
+      <div className="bg-black bg-opacity-60 rounded-lg px-4 py-3 min-w-[60px] text-center">
+        <div className="text-2xl font-bold leading-none">
+          {String(time.minutes).padStart(2, '0')}
+        </div>
+        <div className="text-xs uppercase tracking-wider opacity-80 mt-1">
+          Min
+        </div>
       </div>
-      <div className="bg-coral text-white px-3 py-1 rounded font-bold text-lg">
-        {String(time.seconds).padStart(2, '0')}
+      
+      <div className="text-2xl font-bold text-white animate-pulse">:</div>
+      
+      <div className="bg-black bg-opacity-60 rounded-lg px-4 py-3 min-w-[60px] text-center">
+        <div className="text-2xl font-bold leading-none">
+          {String(time.seconds).padStart(2, '0')}
+        </div>
+        <div className="text-xs uppercase tracking-wider opacity-80 mt-1">
+          Sec
+        </div>
       </div>
     </div>
   );
