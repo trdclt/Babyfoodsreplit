@@ -464,11 +464,14 @@ export default function Home() {
             {/* Wistia Video */}
             <div className="lg:w-1/2 flex justify-center">
               <div className="relative w-full max-w-md mx-auto">
-                {/* Video Container with responsive aspect ratio */}
-                <div className="wistia_responsive_padding">
-                  <div className="wistia_responsive_wrapper">
-                    <div className="wistia_embed wistia_async_lv0zfv7mw0" data-video-foam="true" style={{height: '100%', width: '100%'}}>&nbsp;</div>
-                  </div>
+                {/* Video Container with responsive iframe */}
+                <div className="video-container">
+                  <iframe
+                    src="https://fast.wistia.net/embed/iframe/lv0zfv7mw0?autoPlay=false&controlsVisibleOnLoad=true&playerColor=ff6b35&version=v1&volumeControl=true&fullscreenButton=true&settingsControl=true"
+                    title="Baby Foods Video"
+                    allow="autoplay; fullscreen"
+                    allowFullScreen
+                  ></iframe>
                 </div>
               </div>
             </div>
