@@ -13,26 +13,26 @@ const EBookPreviewCarousel = () => {
 
   const recipes = [
     {
-      title: "Arroz com legumes e peito de frango",
+      title: "Rice with vegetables and chicken breast",
       image: "https://images.unsplash.com/photo-1512058564366-18510be2db19?ixlib=rb-4.0.3&auto=format&fit=crop&w=300&h=600",
       gradient: "from-purple-400 to-purple-600"
     },
     {
-      title: "Arroz com legumes e peito de frango",
+      title: "Rice with vegetables and chicken breast",
       ingredients: [
-        "• 2 colheres sopa de arroz",
-        "• 1/4 xícara de cenoura", 
-        "• 1/4 xícara de abobrinha",
-        "• 1 pedaço pequeno de peito de frango",
-        "• 1 fio de azeite",
-        "• Temperos suaves a gosto"
+        "• 2 tablespoons of rice",
+        "• 1/4 cup of carrot", 
+        "• 1/4 cup of zucchini",
+        "• 1 small piece of chicken breast",
+        "• A drizzle of olive oil",
+        "• Mild seasonings to taste"
       ],
-      steps: "1. Cozinhe o frango com os legumes...",
+      steps: "1. Cook the chicken with the vegetables...",
       gradient: "from-purple-500 to-indigo-600"
     },
     {
-      title: "Mingau",
-      subtitle: "BANANA COM AVEIA",
+      title: "Porridge",
+      subtitle: "BANANA WITH OATS",
       image: "https://images.unsplash.com/photo-1511690656952-34342bb7c2f2?ixlib=rb-4.0.3&auto=format&fit=crop&w=300&h=600",
       gradient: "from-indigo-500 to-purple-600"
     }
@@ -108,21 +108,21 @@ const GiftsCarousel = () => {
 
   const gifts = [
     {
-      title: "Lista de Substituições Saudáveis para Bebês",
-      subtitle: "de 6 a 12 meses",
+      title: "Healthy Substitutions List for Babies",
+      subtitle: "6 to 12 months",
       image: "https://images.unsplash.com/photo-1560769629-975ec94e6a86?ixlib=rb-4.0.3&auto=format&fit=crop&w=300&h=600",
       gradient: "from-cyan-100 to-cyan-200",
       author: "Dani Santiago"
     },
     {
-      title: "Plano Alimentar para Bebês",
-      subtitle: "dos 6 aos 12 meses",
+      title: "Baby Meal Plan",
+      subtitle: "6 to 12 months",
       image: "https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?ixlib=rb-4.0.3&auto=format&fit=crop&w=300&h=600",
       gradient: "from-green-100 to-green-200",
       author: "Dani Santiago"
     },
     {
-      title: "Dicas de Armazenamento de Alimentos para bebês",
+      title: "Baby Food Storage Tips",
       image: "https://images.unsplash.com/photo-1628088062854-d1870b4553da?ixlib=rb-4.0.3&auto=format&fit=crop&w=300&h=600",
       gradient: "from-yellow-100 to-yellow-200",
       author: "Dani Santiago"
@@ -186,22 +186,22 @@ const TestimonialsCarousel = () => {
 
   const testimonials = [
     {
-      text: "Muito obrigada! 😊 Deus abençoe você e seu trabalho!",
-      author: "Minha bebê vai comer",
+      text: "Thank you so much! God bless you and your work!",
+      author: "My baby will eat",
       image: "https://images.unsplash.com/photo-1544717297-fa95b6ee9643?ixlib=rb-4.0.3&auto=format&fit=crop&w=300&h=600",
       bgColor: "bg-black",
       textColor: "text-white"
     },
     {
-      text: "É por essas feedbacks que a gente vê que vale a pena todo esforço que fazemos",
-      author: "Resposta da Dani",
+      text: "It's because of feedback like this that we see all our efforts are worth it",
+      author: "Dani's response",
       image: "https://images.unsplash.com/photo-1590649803974-8c61a01e7bdc?ixlib=rb-4.0.3&auto=format&fit=crop&w=300&h=600",
       bgColor: "bg-coral",
       textColor: "text-white"
     },
     {
-      text: "Você merece uma coroa que sua saga com muito amor receitas que ajudou muito mães!!! Esse ebook é um show!! 👏🏻 🤱🏻 ❤️",
-      author: "Mãe satisfeita",
+      text: "You deserve a crown for your loving recipes that have helped so many mothers!!! This ebook is amazing!!",
+      author: "Satisfied mother",
       image: "https://images.unsplash.com/photo-1596459573060-5d732c93fc62?ixlib=rb-4.0.3&auto=format&fit=crop&w=300&h=600",
       bgColor: "bg-white",
       textColor: "text-gray-800"
@@ -319,15 +319,15 @@ export default function Home() {
             <div className="lg:w-1/2 flex justify-center">
               <div className="relative">
                 {/* Phone Frame */}
-                <div className="w-80 h-[600px] bg-black rounded-[2.5rem] p-2 shadow-2xl">
+                <div className="w-80 h-[600px] bg-black rounded-[2.5rem] p-2 shadow-2xl phone-mockup sm:w-80 sm:h-[600px]">
                   <div className="w-full h-full bg-white rounded-[2rem] overflow-hidden relative">
                     {/* Phone Screen Content */}
                     <div className="gradient-coral p-6 text-white text-center">
                       <div className="bg-white text-coral rounded-full px-3 py-1 text-sm inline-block mb-4">
-                        <Heart className="inline w-4 h-4 mr-1" /> Já sou mãe
+                        <Heart className="inline w-4 h-4 mr-1" /> I'm a mother
                       </div>
                       
-                      <h2 className="text-xl font-bold mb-4">Comidinhas do bebê</h2>
+                      <h2 className="text-xl font-bold mb-4">Baby Foods</h2>
                       
                       {/* Baby Character Illustration */}
                       <img 
@@ -338,26 +338,26 @@ export default function Home() {
                       
                       <div className="text-sm space-y-2 mb-6">
                         <div className="flex justify-between">
-                          <span>• whipados</span>
-                          <span>• café da manhã</span>
+                          <span>• smoothies</span>
+                          <span>• breakfast</span>
                         </div>
                         <div className="flex justify-between">
-                          <span>• docinhos caseiros</span>
-                          <span>• lanches</span>
-                        </div>
-                        <div className="flex justify-between">
+                          <span>• homemade treats</span>
                           <span>• snacks</span>
-                          <span>• vitaminas</span>
                         </div>
                         <div className="flex justify-between">
-                          <span>• papinhas</span>
-                          <span>• sopas naturais</span>
+                          <span>• finger foods</span>
+                          <span>• vitamins</span>
+                        </div>
+                        <div className="flex justify-between">
+                          <span>• purees</span>
+                          <span>• natural soups</span>
                         </div>
                       </div>
                       
                       <div className="bg-white text-coral rounded-xl p-4 mb-4">
-                        <p className="font-bold">receitas para bebês</p>
-                        <p className="text-sm">de 6 a 12 meses</p>
+                        <p className="font-bold">baby recipes</p>
+                        <p className="text-sm">6 to 12 months</p>
                       </div>
                       
                       <p className="text-sm">Dani Santiago</p>
@@ -366,10 +366,10 @@ export default function Home() {
                     {/* Bottom section of phone */}
                     <div className="p-4 text-center bg-white">
                       <div className="bg-coral text-white p-3 rounded-lg mb-3">
-                        <p className="font-bold text-sm">Declaração de Responsabilidade</p>
+                        <p className="font-bold text-sm">Disclaimer</p>
                       </div>
                       <p className="text-xs text-gray-600">
-                        "Este e-Book foi criado com base em experiências pessoais e pesquisas independentes. As informações contidas devem ser vistas como um complemento..."
+                        "This e-Book was created based on personal experiences and independent research. The information contained should be viewed as a complement..."
                       </p>
                     </div>
                   </div>
@@ -381,11 +381,11 @@ export default function Home() {
             <div className="lg:w-1/2 text-center lg:text-left">
               <h1 className="text-4xl lg:text-5xl font-bold text-coral mb-6">
                 <Heart className="inline w-8 h-8 mr-2" />
-                Comidinhas do Bebê 
+                Baby Foods 
                 <Baby className="inline w-8 h-8 ml-2" />
               </h1>
               <p className="text-lg text-gray-700 mb-8">
-                +100 receitas nutritivas e emocionantes para transformar a alimentação do seu bebê
+                +100 nutritious and exciting recipes to transform your baby's feeding
               </p>
               
               {/* Pricing Box */}
@@ -394,44 +394,44 @@ export default function Home() {
                   <div className="text-center mb-4">
                     <p className="text-sm text-gray-600 mb-2">
                       <TriangleAlert className="inline w-4 h-4 text-yellow-500 mr-1" />
-                      Tá no preço de banana, mas não é de graça...
+                      It's incredibly affordable, but not free...
                     </p>
                     <p className="text-xs text-gray-500 mb-4">
-                      Porque que é de graça, ninguém valoriza!
+                      Because if it's free, nobody values it!
                     </p>
                     <p className="text-sm text-gray-600 mb-2">
-                      Esse livrinho foi feito com amor e ir de <span className="font-bold">R$19,90</span> - é quase um presente! 😊
+                      This little book was made with love and goes for <span className="font-bold">$19.90</span> - it's almost a gift! 😊
                     </p>
                   </div>
                   
                   <div className="bg-green-50 border border-green-200 rounded-lg p-3 mb-4 text-sm text-green-700">
                     <CheckCircle className="inline w-4 h-4 text-green-500 mr-1" />
-                    São +100 receitas por fase e textura, pra facilitar sua rotina e cuidar da saúde do bebê. 
+                    Over 100 recipes by phase and texture, to simplify your routine and take care of your baby's health. 
                     <Baby className="inline w-4 h-4 ml-1" /> ✨
                   </div>
                   
                   <div className="bg-blue-50 border border-blue-200 rounded-lg p-3 mb-6 text-sm text-blue-700">
                     <Receipt className="inline w-4 h-4 text-blue-500 mr-1" />
-                    Quer pagar ainda menos?<br />
-                    Use o cupom <span className="font-bold">DANI10</span> e ganhe desconto!
+                    Want to pay even less?<br />
+                    Use coupon <span className="font-bold">DANI10</span> and get a discount!
                   </div>
                   
                   <p className="text-sm text-gray-600 mb-4">
                     <Clock className="inline w-4 h-4 text-coral mr-1" />
-                    Corre antes que o valor suba!
+                    Hurry before the price goes up!
                   </p>
                   
                   <Button 
                     onClick={scrollToOffer}
-                    className="w-full bg-coral hover:bg-coral-dark text-white font-bold py-4 px-6 rounded-xl text-lg transition-colors duration-300 shadow-lg"
+                    className="w-full bg-coral hover:bg-coral-dark text-white font-bold py-4 px-6 rounded-xl text-lg transition-colors duration-300 shadow-lg cta-button"
                   >
-                    QUERO TRANSFORMAR A ALIMENTAÇÃO DO MEU BEBÊ
+                    I WANT TO TRANSFORM MY BABY'S FEEDING
                   </Button>
                 </CardContent>
               </Card>
               
               <p className="text-2xl font-bold text-coral italic">
-                "Meu bebê não quer comer... o que eu faço?"
+                "My baby won't eat... what do I do?"
               </p>
             </div>
           </div>
@@ -442,22 +442,22 @@ export default function Home() {
       <section className="py-16 px-4 bg-white">
         <div className="container mx-auto max-w-4xl text-center">
           <p className="text-lg text-gray-700 mb-6">
-            Se você sente um aperto no peito para ver que ela empurra o pratinho...
+            If you feel your heart sink when you see them push the plate away...
           </p>
           <p className="text-lg text-gray-700 mb-6">
-            Se já chorou escondida depois de mais uma tentativa frustrada...
+            If you've cried in secret after another frustrated attempt...
           </p>
           <p className="text-lg text-gray-700 mb-8">
-            Se sente culpa por achar que essa falhando...
+            If you feel guilty thinking you're failing...
           </p>
           <p className="text-xl font-semibold text-gray-800 mb-8">
-            Você não está sozinha.
+            You are not alone.
           </p>
           
           <Card className="bg-coral-light bg-opacity-20 border-l-4 border-coral p-6 rounded-lg">
             <CardContent className="p-0">
               <p className="text-lg text-gray-700 italic">
-                Esse eBook foi feito por uma mãe, para mães que só querem ver seus filhos crescendo saudáveis, felizes e bem alimentados.
+                This eBook was made by a mother, for mothers who just want to see their children growing healthy, happy and well-fed.
               </p>
             </CardContent>
           </Card>
@@ -469,49 +469,49 @@ export default function Home() {
         <div className="container mx-auto max-w-6xl">
           <h2 className="text-3xl font-bold text-center text-coral mb-12">
             <Utensils className="inline w-8 h-8 mr-2" />
-            O que é o Comidinhas do Bebê?
+            What is Baby Foods?
           </h2>
           
           <p className="text-lg text-gray-700 text-center mb-12 max-w-3xl mx-auto">
-            Mais de 100 receitas nutritivas, divididas por fase e horário, pensadas para o paladar e o desenvolvimento do seu bebê. Testadas, aprovadas e feitas com muito amor.
+            Over 100 nutritious recipes, divided by phase and time, designed for your baby's taste and development. Tested, approved and made with love.
           </p>
           
           <div className="grid md:grid-cols-3 gap-8">
-            {/* Por Idade */}
-            <Card className="bg-white rounded-2xl p-8 text-center shadow-lg">
+            {/* By Age */}
+            <Card className="bg-white rounded-2xl p-6 sm:p-8 text-center shadow-lg mobile-card">
               <CardContent className="p-0">
                 <div className="w-16 h-16 bg-yellow-100 rounded-full flex items-center justify-center mx-auto mb-4">
                   <Baby className="w-8 h-8 text-yellow-600" />
                 </div>
-                <h3 className="text-xl font-bold text-gray-800 mb-3">Por Idade</h3>
+                <h3 className="text-xl font-bold text-gray-800 mb-3">By Age</h3>
                 <p className="text-gray-600">
-                  Receitas adaptadas para cada fase do desenvolvimento do bebê.
+                  Recipes adapted for each stage of baby's development.
                 </p>
               </CardContent>
             </Card>
             
-            {/* Por Textura */}
-            <Card className="bg-white rounded-2xl p-8 text-center shadow-lg">
+            {/* By Texture */}
+            <Card className="bg-white rounded-2xl p-6 sm:p-8 text-center shadow-lg mobile-card">
               <CardContent className="p-0">
                 <div className="w-16 h-16 bg-teal-100 rounded-full flex items-center justify-center mx-auto mb-4">
                   <Utensils className="w-8 h-8 text-teal-600" />
                 </div>
-                <h3 className="text-xl font-bold text-gray-800 mb-3">Por Textura</h3>
+                <h3 className="text-xl font-bold text-gray-800 mb-3">By Texture</h3>
                 <p className="text-gray-600">
-                  Do mais lendinho ao mais texturizado, evoluindo e desenvolvendo.
+                  From the smoothest to the most textured, evolving and developing.
                 </p>
               </CardContent>
             </Card>
             
-            {/* Por Refeição */}
-            <Card className="bg-white rounded-2xl p-8 text-center shadow-lg">
+            {/* By Meal */}
+            <Card className="bg-white rounded-2xl p-6 sm:p-8 text-center shadow-lg mobile-card">
               <CardContent className="p-0">
                 <div className="w-16 h-16 bg-coral-100 rounded-full flex items-center justify-center mx-auto mb-4">
                   <Clock className="w-8 h-8 text-coral" />
                 </div>
-                <h3 className="text-xl font-bold text-gray-800 mb-3">Por Refeição</h3>
+                <h3 className="text-xl font-bold text-gray-800 mb-3">By Meal</h3>
                 <p className="text-gray-600">
-                  Café da manhã, almoço, lanche e jantar completos.
+                  Complete breakfast, lunch, snack and dinner.
                 </p>
               </CardContent>
             </Card>
@@ -523,11 +523,11 @@ export default function Home() {
       <section className="py-16 px-4 bg-white">
         <div className="container mx-auto max-w-6xl">
           <h2 className="text-3xl font-bold text-center text-coral mb-12">
-            📖 Veja por dentro do eBook!
+            📖 See inside the eBook!
           </h2>
           
           <p className="text-lg text-gray-700 text-center mb-12">
-            Algumas das receitas que você vai encontrar:
+            Some of the recipes you'll find:
           </p>
           
           <EBookPreviewCarousel />
@@ -539,16 +539,16 @@ export default function Home() {
         <div className="container mx-auto max-w-6xl">
           <h2 className="text-3xl font-bold text-center text-coral mb-12">
             <Gift className="inline w-8 h-8 mr-2" />
-            Bônus que você recebe junto:
+            Bonus you receive together:
           </h2>
           
           <div className="space-y-4">
             {[
-              "Cardsigns prontos por idade",
-              "Checklist da introdução alimentar", 
-              "Guia de texturas por fase",
-              "Sugestões para bebês seletivos",
-              "Calendário mensal de planejamento"
+              "Ready-made cards by age",
+              "Food introduction checklist", 
+              "Texture guide by phase",
+              "Suggestions for picky babies",
+              "Monthly planning calendar"
             ].map((bonus, index) => (
               <Card key={index} className="bg-white rounded-xl p-4 border-l-4 border-yellow-400 shadow-sm">
                 <CardContent className="p-0">
@@ -568,11 +568,11 @@ export default function Home() {
         <div className="container mx-auto max-w-6xl">
           <h2 className="text-3xl font-bold text-center text-coral mb-12">
             <Gift className="inline w-8 h-8 mr-2" />
-            Presentinhos que você leva junto!
+            Little gifts you take with you!
           </h2>
           
           <p className="text-center text-gray-700 mb-12">
-            Além do eBook completo, com mais de 100 receitas, você aplica receita essas bônus íncriveis para facilitar ainda mais sua rotina:
+            In addition to the complete eBook with over 100 recipes, you'll receive these incredible bonuses to make your routine even easier:
           </p>
           
           <GiftsCarousel />
@@ -583,11 +583,11 @@ export default function Home() {
       <section className="py-16 px-4 bg-beige-light">
         <div className="container mx-auto max-w-6xl">
           <h2 className="text-3xl font-bold text-center text-coral mb-12">
-            💬 O que as mamães estão falando?
+            💬 What are moms saying?
           </h2>
           
           <p className="text-center text-gray-700 mb-12">
-            Mais de 10.000 mamães já estão usando o eBook e tendo resultados incríveis! Veja o que algumas delas disseram:
+            Over 10,000 moms are already using the eBook and getting incredible results! See what some of them said:
           </p>
           
           <TestimonialsCarousel />
@@ -599,7 +599,7 @@ export default function Home() {
         <div className="container mx-auto max-w-4xl text-center">
           <h2 className="text-3xl font-bold text-coral mb-12">
             <Flame className="inline w-8 h-8 text-red-500 mr-2" />
-            Oferta imperdível:
+            Unmissable offer:
           </h2>
           
           <Card className="bg-gradient-to-br from-pink-50 to-pink-100 rounded-2xl p-8 border-2 border-coral-light">
@@ -607,33 +607,33 @@ export default function Home() {
               <div className="bg-coral-light rounded-xl p-4 mb-6">
                 <p className="text-white font-bold mb-2">
                   <Clock className="inline w-4 h-4 mr-1" />
-                  Oferta por tempo limitado!
+                  Limited time offer!
                 </p>
                 <CountdownTimer />
               </div>
               
               <div className="mb-6">
-                <p className="text-gray-600 line-through text-lg">De R$49,00</p>
+                <p className="text-gray-600 line-through text-lg">From $49.00</p>
                 <p className="text-sm text-green-600 font-semibold">71% off</p>
               </div>
               
               <div className="mb-6">
-                <p className="text-sm text-gray-600 mb-2">por apenas</p>
-                <p className="text-4xl font-bold text-coral">R$19,90</p>
+                <p className="text-sm text-gray-600 mb-2">for only</p>
+                <p className="text-4xl font-bold text-coral">$19.90</p>
               </div>
               
               <p className="text-sm text-gray-600 mb-8">
-                Você economiza <span className="font-bold text-green-600">R$17,10</span> e ganha acesso imediato ao conteúdo que pode transformar a alimentação do seu bebê!
+                You save <span className="font-bold text-green-600">$17.10</span> and get immediate access to content that can transform your baby's feeding!
               </p>
               
-              <Button className="w-full bg-coral hover:bg-coral-dark text-white font-bold py-4 px-6 rounded-xl text-lg transition-colors duration-300 shadow-lg mb-4">
+              <Button className="w-full bg-coral hover:bg-coral-dark text-white font-bold py-4 px-6 rounded-xl text-lg transition-colors duration-300 shadow-lg mb-4 cta-button">
                 <Heart className="inline w-5 h-5 mr-2" />
-                QUERO AS RECEINTINHAS AGORA!
+                I WANT THE RECIPES NOW!
                 <ArrowRight className="inline w-5 h-5 ml-2" />
               </Button>
               
               <p className="text-xs text-gray-500">
-                Pagamento único • 100% seguro • Acesso imediato
+                One-time payment • 100% secure • Immediate access
               </p>
             </CardContent>
           </Card>
@@ -645,18 +645,18 @@ export default function Home() {
         <div className="container mx-auto max-w-4xl">
           <h2 className="text-3xl font-bold text-center text-coral mb-12">
             <Users className="inline w-8 h-8 mr-2" />
-            Pra quem é esse eBook?
+            Who is this eBook for?
           </h2>
           
           <Card className="bg-white rounded-2xl p-8 shadow-lg">
             <CardContent className="p-0">
               <ul className="space-y-4">
                 {[
-                  "Mães com bebês entre 6 e 12 meses",
-                  "Que sentem culpa, cansaço ou insegurança",
-                  "Que tentaram de tudo e ainda não viram resultado",
-                  "Que querem transformar a hora da comida em um momento feliz",
-                  "Mães que trabalham e precisam de praticidade"
+                  "Mothers with babies between 6 and 12 months",
+                  "Who feel guilt, fatigue or insecurity",
+                  "Who have tried everything and still haven't seen results",
+                  "Who want to transform mealtime into a happy moment",
+                  "Working mothers who need practicality"
                 ].map((item, index) => (
                   <li key={index} className="flex items-start">
                     <CheckCircle className="w-5 h-5 text-green-500 mt-1 mr-3 flex-shrink-0" />
@@ -674,7 +674,7 @@ export default function Home() {
         <div className="container mx-auto max-w-4xl text-center">
           <h2 className="text-3xl font-bold text-coral mb-12">
             <ShieldCheck className="inline w-8 h-8 mr-2" />
-            Garantia incondicional de 7 dias
+            Unconditional 7-day guarantee
           </h2>
           
           <Card className="bg-green-50 border-2 border-green-200 rounded-2xl p-8">
@@ -686,13 +686,13 @@ export default function Home() {
               </div>
               
               <p className="text-lg text-gray-700 mb-4">
-                Se você não amar, devolvemos 100% do seu dinheiro. Simples assim.
+                If you don't love it, we'll return 100% of your money. Simple as that.
               </p>
               <p className="text-gray-600 mb-4">
-                Experimente o eBook por até 7 dias. Se não ficar satisfeita, basta enviar um email e devolvemos integralmente o valor pago, sem perguntas.
+                Try the eBook for up to 7 days. If you're not satisfied, just send an email and we'll fully refund the amount paid, no questions asked.
               </p>
               <p className="text-sm text-gray-600 font-semibold">
-                Risco zero para você. Toda a confiança no nosso produto.
+                Zero risk for you. Complete confidence in our product.
               </p>
             </CardContent>
           </Card>
@@ -700,9 +700,9 @@ export default function Home() {
           <div className="mt-12">
             <Button 
               onClick={scrollToOffer}
-              className="bg-coral hover:bg-coral-dark text-white font-bold py-4 px-8 rounded-xl text-lg transition-colors duration-300 shadow-lg"
+              className="bg-coral hover:bg-coral-dark text-white font-bold py-4 px-8 rounded-xl text-lg transition-colors duration-300 shadow-lg cta-button w-full sm:w-auto"
             >
-              COMEÇAR A TRANSFORMAR A ALIMENTAÇÃO DO SEU BEBÊ
+              START TRANSFORMING YOUR BABY'S FEEDING
               <ArrowRight className="inline w-5 h-5 ml-2" />
             </Button>
           </div>
@@ -714,18 +714,18 @@ export default function Home() {
         <div className="container mx-auto max-w-4xl text-center">
           <p className="text-sm text-gray-600 mb-4">
             <Heart className="inline w-4 h-4 text-coral mr-1" />
-            Feito com amor para mamães e bebês
+            Made with love for moms and babies
           </p>
           <p className="text-xs text-gray-500 mb-2">
-            © 2023 Comidinhas do Bebê - Todos os direitos reservados.
+            © 2023 Baby Foods - All rights reserved.
           </p>
           <p className="text-xs text-gray-500 mb-4">
-            Use apenas a orientação e não substitua orientação médica.
+            Use only as guidance and do not replace medical advice.
           </p>
           <div className="flex justify-center gap-6 text-xs text-gray-500">
-            <a href="#" className="hover:text-coral transition-colors">Política de Privacidade</a>
-            <a href="#" className="hover:text-coral transition-colors">Termos de uso</a>
-            <a href="#" className="hover:text-coral transition-colors">Contato</a>
+            <a href="#" className="hover:text-coral transition-colors">Privacy Policy</a>
+            <a href="#" className="hover:text-coral transition-colors">Terms of use</a>
+            <a href="#" className="hover:text-coral transition-colors">Contact</a>
           </div>
         </div>
       </footer>

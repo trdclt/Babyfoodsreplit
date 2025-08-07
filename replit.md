@@ -1,6 +1,6 @@
 # Overview
 
-This is a full-stack web application for "Comidinhas do Bebê" (Baby Foods), a Brazilian recipe platform offering 100+ nutritious recipes for babies aged 6-12 months. The application features a modern React frontend with TypeScript, shadcn/ui components, and a Node.js Express backend with PostgreSQL database integration using Drizzle ORM.
+This is a full-stack web application for "Baby Foods" (originally "Comidinhas do Bebê"), an international recipe platform offering 100+ nutritious recipes for babies aged 6-12 months. The application features a modern React frontend with TypeScript, shadcn/ui components, and a Node.js Express backend with PostgreSQL database integration using Drizzle ORM. The site is fully responsive for mobile and desktop devices and available in English.
 
 # User Preferences
 
