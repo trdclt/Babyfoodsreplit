@@ -461,17 +461,36 @@ export default function Home() {
         <div className="container mx-auto max-w-6xl">
           <div className="flex flex-col lg:flex-row items-center gap-12">
             
-            {/* Wistia Video */}
+            {/* Video Player */}
             <div className="lg:w-1/2 flex justify-center">
               <div className="relative w-full max-w-md mx-auto">
-                {/* Video Container with responsive iframe */}
-                <div className="video-container">
-                  <iframe
-                    src="https://fast.wistia.net/embed/iframe/lv0zfv7mw0?autoPlay=false&controlsVisibleOnLoad=true&playerColor=ff6b35&version=v1&volumeControl=true&fullscreenButton=true&settingsControl=true"
-                    title="Baby Foods Video"
-                    allow="autoplay; fullscreen"
-                    allowFullScreen
-                  ></iframe>
+                <div className="video-player">
+                  <div 
+                    className="video-thumbnail"
+                    onClick={() => {
+                      const thumbnail = document.querySelector('.video-thumbnail') as HTMLElement;
+                      const container = document.querySelector('.wistia-container') as HTMLElement;
+                      if (thumbnail && container) {
+                        thumbnail.style.display = 'none';
+                        container.classList.add('active');
+                        // Initialize Wistia player
+                        const wistiaQueue = (window as any)._wq;
+                        if (wistiaQueue) {
+                          wistiaQueue.push({ id: "lv0zfv7mw0", onReady: function(video: any) {
+                            video.play();
+                          }});
+                        }
+                      }
+                    }}
+                  >
+                    <div className="play-button">
+                      <div className="play-icon"></div>
+                    </div>
+                  </div>
+                  
+                  <div className="wistia-container">
+                    <div className="wistia_embed wistia_async_lv0zfv7mw0" style={{height: '100%', width: '100%'}}></div>
+                  </div>
                 </div>
               </div>
             </div>
