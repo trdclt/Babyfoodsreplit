@@ -11,7 +11,7 @@ import testimonial1 from "@assets/1_1754576018725.png";
 import testimonial2 from "@assets/2_1754576018726.png";
 import testimonial3 from "@assets/3_1754576018726.png";
 import testimonial4 from "@assets/4_1754576018726.png";
-import testimonial5 from "@assets/5_1754576018725.png";
+import testimonial5 from "@assets/5_1754576720635.png";
 
 // Carousel Components
 const EBookPreviewCarousel = () => {
@@ -201,7 +201,7 @@ const TestimonialsCarousel = () => {
       textColor: "text-gray-800"
     },
     {
-      text: "Look, I'm loving everything, I've been making lots of things, we've even been eating haha, thanks for helping!",
+      text: "It's because of this feedback that we see that all our work is worth it!",
       author: "Bela Lorenzo",
       image: testimonial5,
       bgColor: "bg-white",
