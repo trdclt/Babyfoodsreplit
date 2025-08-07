@@ -762,7 +762,7 @@ export default function Home() {
               </div>
               
               <p className="text-sm text-gray-600 mb-8">
-                You save <span className="font-bold text-green-600">$17.10</span> and get immediate access to content that can transform your baby's feeding!
+                You save <span className="font-bold text-green-600">$177.10</span> and get immediate access to content that can transform your baby's feeding!
               </p>
               
               <Button className="w-full bg-coral hover:bg-coral-dark text-white font-bold py-4 px-6 rounded-xl text-lg transition-colors duration-300 shadow-lg mb-4 cta-button">
