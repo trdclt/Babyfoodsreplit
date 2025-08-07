@@ -169,3 +169,33 @@
 .hover\:bg-coral-dark:hover {
   background-color: var(--coral-dark);
 }
+
+/* Embla Carousel Styles */
+.embla {
+  overflow: hidden;
+}
+.embla__container {
+  display: flex;
+}
+.embla__slide {
+  flex: 0 0 100%;
+  min-width: 0;
+}
+
+@media (min-width: 768px) {
+  .embla__slide {
+    flex: 0 0 50%;
+  }
+}
+
+@media (min-width: 1024px) {
+  .embla__slide {
+    flex: 0 0 33.333%;
+  }
+}
+
+/* Mobile-first vertical format for cards */
+.aspect-mobile {
+  aspect-ratio: 9/16;
+  min-height: 600px;
+}

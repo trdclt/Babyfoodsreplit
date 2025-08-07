@@ -1,7 +1,262 @@
 import { useState, useEffect } from "react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
-import { Heart, Baby, Utensils, Clock, Gift, Users, ShieldCheck, Star, CheckCircle, TriangleAlert, Flame, ArrowRight, Receipt } from "lucide-react";
+import { Heart, Baby, Utensils, Clock, Gift, Users, ShieldCheck, Star, CheckCircle, TriangleAlert, Flame, ArrowRight, Receipt, ChevronLeft, ChevronRight } from "lucide-react";
+import useEmblaCarousel from 'embla-carousel-react';
+
+// Carousel Components
+const EBookPreviewCarousel = () => {
+  const [emblaRef, emblaApi] = useEmblaCarousel({ 
+    loop: true,
+    align: 'center'
+  });
+
+  const recipes = [
+    {
+      title: "Arroz com legumes e peito de frango",
+      image: "https://images.unsplash.com/photo-1512058564366-18510be2db19?ixlib=rb-4.0.3&auto=format&fit=crop&w=300&h=600",
+      gradient: "from-purple-400 to-purple-600"
+    },
+    {
+      title: "Arroz com legumes e peito de frango",
+      ingredients: [
+        "• 2 colheres sopa de arroz",
+        "• 1/4 xícara de cenoura", 
+        "• 1/4 xícara de abobrinha",
+        "• 1 pedaço pequeno de peito de frango",
+        "• 1 fio de azeite",
+        "• Temperos suaves a gosto"
+      ],
+      steps: "1. Cozinhe o frango com os legumes...",
+      gradient: "from-purple-500 to-indigo-600"
+    },
+    {
+      title: "Mingau",
+      subtitle: "BANANA COM AVEIA",
+      image: "https://images.unsplash.com/photo-1511690656952-34342bb7c2f2?ixlib=rb-4.0.3&auto=format&fit=crop&w=300&h=600",
+      gradient: "from-indigo-500 to-purple-600"
+    }
+  ];
+
+  const scrollPrev = () => emblaApi && emblaApi.scrollPrev();
+  const scrollNext = () => emblaApi && emblaApi.scrollNext();
+
+  return (
+    <div className="relative">
+      <div className="overflow-hidden" ref={emblaRef}>
+        <div className="flex">
+          {recipes.map((recipe, index) => (
+            <div key={index} className="flex-[0_0_100%] min-w-0 px-2 md:flex-[0_0_50%] lg:flex-[0_0_33.333%]">
+              <Card className={`bg-gradient-to-br ${recipe.gradient} rounded-2xl p-6 text-white h-[600px] relative overflow-hidden aspect-[9/16]`}>
+                <CardContent className="p-0 h-full flex flex-col">
+                  {recipe.image ? (
+                    <>
+                      <h3 className="text-xl font-bold mb-4">{recipe.title}</h3>
+                      {recipe.subtitle && <p className="text-sm mb-4">{recipe.subtitle}</p>}
+                      <img 
+                        src={recipe.image}
+                        alt={recipe.title}
+                        className="w-full flex-1 object-cover rounded-lg" 
+                      />
+                    </>
+                  ) : (
+                    <div className="text-center h-full flex flex-col">
+                      <h3 className="text-lg font-bold mb-4">{recipe.title}</h3>
+                      <div className="text-sm space-y-2 text-left flex-1">
+                        {recipe.ingredients?.map((ingredient, i) => (
+                          <p key={i}>{ingredient}</p>
+                        ))}
+                      </div>
+                      <div className="mt-4 text-xs">
+                        <p>{recipe.steps}</p>
+                      </div>
+                    </div>
+                  )}
+                </CardContent>
+              </Card>
+            </div>
+          ))}
+        </div>
+      </div>
+      
+      <Button
+        variant="outline"
+        size="icon"
+        className="absolute left-4 top-1/2 -translate-y-1/2 bg-white/80 hover:bg-white z-10"
+        onClick={scrollPrev}
+      >
+        <ChevronLeft className="h-4 w-4" />
+      </Button>
+      
+      <Button
+        variant="outline"
+        size="icon"
+        className="absolute right-4 top-1/2 -translate-y-1/2 bg-white/80 hover:bg-white z-10"
+        onClick={scrollNext}
+      >
+        <ChevronRight className="h-4 w-4" />
+      </Button>
+    </div>
+  );
+};
+
+const GiftsCarousel = () => {
+  const [emblaRef, emblaApi] = useEmblaCarousel({ 
+    loop: true,
+    align: 'center'
+  });
+
+  const gifts = [
+    {
+      title: "Lista de Substituições Saudáveis para Bebês",
+      subtitle: "de 6 a 12 meses",
+      image: "https://images.unsplash.com/photo-1560769629-975ec94e6a86?ixlib=rb-4.0.3&auto=format&fit=crop&w=300&h=600",
+      gradient: "from-cyan-100 to-cyan-200",
+      author: "Dani Santiago"
+    },
+    {
+      title: "Plano Alimentar para Bebês",
+      subtitle: "dos 6 aos 12 meses",
+      image: "https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?ixlib=rb-4.0.3&auto=format&fit=crop&w=300&h=600",
+      gradient: "from-green-100 to-green-200",
+      author: "Dani Santiago"
+    },
+    {
+      title: "Dicas de Armazenamento de Alimentos para bebês",
+      image: "https://images.unsplash.com/photo-1628088062854-d1870b4553da?ixlib=rb-4.0.3&auto=format&fit=crop&w=300&h=600",
+      gradient: "from-yellow-100 to-yellow-200",
+      author: "Dani Santiago"
+    }
+  ];
+
+  const scrollPrev = () => emblaApi && emblaApi.scrollPrev();
+  const scrollNext = () => emblaApi && emblaApi.scrollNext();
+
+  return (
+    <div className="relative">
+      <div className="overflow-hidden" ref={emblaRef}>
+        <div className="flex">
+          {gifts.map((gift, index) => (
+            <div key={index} className="flex-[0_0_100%] min-w-0 px-2 md:flex-[0_0_50%] lg:flex-[0_0_33.333%]">
+              <Card className={`bg-gradient-to-br ${gift.gradient} rounded-2xl p-8 text-center h-[600px] aspect-[9/16] flex flex-col`}>
+                <CardContent className="p-0 h-full flex flex-col">
+                  <img 
+                    src={gift.image}
+                    alt={gift.title}
+                    className="w-24 h-24 mx-auto rounded-full mb-4 object-cover" 
+                  />
+                  <h3 className="text-lg font-bold text-gray-800 mb-3 flex-1 flex items-center justify-center">{gift.title}</h3>
+                  {gift.subtitle && <p className="text-sm text-gray-600 mb-4">{gift.subtitle}</p>}
+                  <div className="bg-purple-100 rounded-lg p-2 mt-auto">
+                    <p className="text-xs font-semibold text-purple-800">{gift.author}</p>
+                  </div>
+                </CardContent>
+              </Card>
+            </div>
+          ))}
+        </div>
+      </div>
+      
+      <Button
+        variant="outline"
+        size="icon"
+        className="absolute left-4 top-1/2 -translate-y-1/2 bg-white/80 hover:bg-white z-10"
+        onClick={scrollPrev}
+      >
+        <ChevronLeft className="h-4 w-4" />
+      </Button>
+      
+      <Button
+        variant="outline"
+        size="icon"
+        className="absolute right-4 top-1/2 -translate-y-1/2 bg-white/80 hover:bg-white z-10"
+        onClick={scrollNext}
+      >
+        <ChevronRight className="h-4 w-4" />
+      </Button>
+    </div>
+  );
+};
+
+const TestimonialsCarousel = () => {
+  const [emblaRef, emblaApi] = useEmblaCarousel({ 
+    loop: true,
+    align: 'center'
+  });
+
+  const testimonials = [
+    {
+      text: "Muito obrigada! 😊 Deus abençoe você e seu trabalho!",
+      author: "Minha bebê vai comer",
+      image: "https://images.unsplash.com/photo-1544717297-fa95b6ee9643?ixlib=rb-4.0.3&auto=format&fit=crop&w=300&h=600",
+      bgColor: "bg-black",
+      textColor: "text-white"
+    },
+    {
+      text: "É por essas feedbacks que a gente vê que vale a pena todo esforço que fazemos",
+      author: "Resposta da Dani",
+      image: "https://images.unsplash.com/photo-1590649803974-8c61a01e7bdc?ixlib=rb-4.0.3&auto=format&fit=crop&w=300&h=600",
+      bgColor: "bg-coral",
+      textColor: "text-white"
+    },
+    {
+      text: "Você merece uma coroa que sua saga com muito amor receitas que ajudou muito mães!!! Esse ebook é um show!! 👏🏻 🤱🏻 ❤️",
+      author: "Mãe satisfeita",
+      image: "https://images.unsplash.com/photo-1596459573060-5d732c93fc62?ixlib=rb-4.0.3&auto=format&fit=crop&w=300&h=600",
+      bgColor: "bg-white",
+      textColor: "text-gray-800"
+    }
+  ];
+
+  const scrollPrev = () => emblaApi && emblaApi.scrollPrev();
+  const scrollNext = () => emblaApi && emblaApi.scrollNext();
+
+  return (
+    <div className="relative">
+      <div className="overflow-hidden" ref={emblaRef}>
+        <div className="flex">
+          {testimonials.map((testimonial, index) => (
+            <div key={index} className="flex-[0_0_100%] min-w-0 px-2 md:flex-[0_0_50%] lg:flex-[0_0_33.333%]">
+              <Card className={`${testimonial.bgColor} rounded-2xl p-6 h-[600px] aspect-[9/16] flex flex-col shadow-lg`}>
+                <CardContent className="p-0 h-full flex flex-col">
+                  <div className={`${testimonial.textColor} flex-1 flex flex-col justify-center`}>
+                    <p className="text-lg italic mb-6">"{testimonial.text}"</p>
+                    <p className="font-semibold">- {testimonial.author}</p>
+                  </div>
+                  {testimonial.image && (
+                    <img 
+                      src={testimonial.image}
+                      alt={testimonial.author}
+                      className="w-full h-40 object-cover rounded-lg mt-4" 
+                    />
+                  )}
+                </CardContent>
+              </Card>
+            </div>
+          ))}
+        </div>
+      </div>
+      
+      <Button
+        variant="outline"
+        size="icon"
+        className="absolute left-4 top-1/2 -translate-y-1/2 bg-white/80 hover:bg-white z-10"
+        onClick={scrollPrev}
+      >
+        <ChevronLeft className="h-4 w-4" />
+      </Button>
+      
+      <Button
+        variant="outline"
+        size="icon"
+        className="absolute right-4 top-1/2 -translate-y-1/2 bg-white/80 hover:bg-white z-10"
+        onClick={scrollNext}
+      >
+        <ChevronRight className="h-4 w-4" />
+      </Button>
+    </div>
+  );
+};
 
 const CountdownTimer = () => {
   const [time, setTime] = useState({
@@ -264,7 +519,7 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Preview Section */}
+      {/* Preview Section - Carousel */}
       <section className="py-16 px-4 bg-white">
         <div className="container mx-auto max-w-6xl">
           <h2 className="text-3xl font-bold text-center text-coral mb-12">
@@ -275,50 +530,7 @@ export default function Home() {
             Algumas das receitas que você vai encontrar:
           </p>
           
-          <div className="grid md:grid-cols-3 gap-8">
-            {/* Recipe 1 */}
-            <Card className="bg-gradient-to-br from-purple-400 to-purple-600 rounded-2xl p-6 text-white relative overflow-hidden">
-              <CardContent className="p-0">
-                <h3 className="text-xl font-bold mb-4">Arroz com legumes e peito de frango</h3>
-                <img 
-                  src="https://images.unsplash.com/photo-1512058564366-18510be2db19?ixlib=rb-4.0.3&auto=format&fit=crop&w=300&h=300" 
-                  alt="Arroz com legumes coloridos" 
-                  className="w-full h-40 object-cover rounded-lg" 
-                />
-              </CardContent>
-            </Card>
-            
-            {/* Recipe 2 */}
-            <Card className="bg-gradient-to-br from-purple-500 to-indigo-600 rounded-2xl p-6 text-white">
-              <CardContent className="p-0 text-center">
-                <h3 className="text-lg font-bold mb-4">Arroz com legumes e peito de frango</h3>
-                <div className="text-sm space-y-2 text-left">
-                  <p>• 2 colheres sopa de arroz</p>
-                  <p>• 1/4 xícara de cenoura</p>
-                  <p>• 1/4 xícara de abobrinha</p>
-                  <p>• 1 pedaço pequeno de peito de frango</p>
-                  <p>• 1 fio de azeite</p>
-                  <p>• Temperos suaves a gosto</p>
-                </div>
-                <div className="mt-4 text-xs">
-                  <p>1. Cozinhe o frango com os legumes...</p>
-                </div>
-              </CardContent>
-            </Card>
-            
-            {/* Recipe 3 */}
-            <Card className="bg-gradient-to-br from-indigo-500 to-purple-600 rounded-2xl p-6 text-white relative overflow-hidden">
-              <CardContent className="p-0">
-                <h3 className="text-xl font-bold mb-4">Mingau</h3>
-                <p className="text-sm mb-4">BANANA COM AVEIA</p>
-                <img 
-                  src="https://images.unsplash.com/photo-1511690656952-34342bb7c2f2?ixlib=rb-4.0.3&auto=format&fit=crop&w=300&h=300" 
-                  alt="Mingau de banana com aveia" 
-                  className="w-full h-40 object-cover rounded-lg" 
-                />
-              </CardContent>
-            </Card>
-          </div>
+          <EBookPreviewCarousel />
         </div>
       </section>
 
@@ -351,7 +563,7 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Gifts Section */}
+      {/* Gifts Section - Carousel */}
       <section className="py-16 px-4 bg-white">
         <div className="container mx-auto max-w-6xl">
           <h2 className="text-3xl font-bold text-center text-coral mb-12">
@@ -363,58 +575,11 @@ export default function Home() {
             Além do eBook completo, com mais de 100 receitas, você aplica receita essas bônus íncriveis para facilitar ainda mais sua rotina:
           </p>
           
-          <div className="grid md:grid-cols-3 gap-8">
-            {/* Gift 1 */}
-            <Card className="bg-gradient-to-br from-cyan-100 to-cyan-200 rounded-2xl p-8 text-center">
-              <CardContent className="p-0">
-                <img 
-                  src="https://images.unsplash.com/photo-1560769629-975ec94e6a86?ixlib=rb-4.0.3&auto=format&fit=crop&w=200&h=200" 
-                  alt="Lista de substituições saudáveis" 
-                  className="w-24 h-24 mx-auto rounded-full mb-4 object-cover" 
-                />
-                <h3 className="text-lg font-bold text-gray-800 mb-3">Lista de Substituições Saudáveis para Bebês</h3>
-                <p className="text-sm text-gray-600 mb-4">de 6 a 12 meses</p>
-                <div className="bg-purple-100 rounded-lg p-2">
-                  <p className="text-xs font-semibold text-purple-800">Dani Santiago</p>
-                </div>
-              </CardContent>
-            </Card>
-            
-            {/* Gift 2 */}
-            <Card className="bg-gradient-to-br from-green-100 to-green-200 rounded-2xl p-8 text-center">
-              <CardContent className="p-0">
-                <img 
-                  src="https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?ixlib=rb-4.0.3&auto=format&fit=crop&w=200&h=200" 
-                  alt="Plano alimentar para bebês" 
-                  className="w-24 h-24 mx-auto rounded-full mb-4 object-cover" 
-                />
-                <h3 className="text-lg font-bold text-gray-800 mb-3">Plano Alimentar para Bebês</h3>
-                <p className="text-sm text-gray-600 mb-4">dos 6 aos 12 meses</p>
-                <div className="bg-purple-100 rounded-lg p-2">
-                  <p className="text-xs font-semibold text-purple-800">Dani Santiago</p>
-                </div>
-              </CardContent>
-            </Card>
-            
-            {/* Gift 3 */}
-            <Card className="bg-gradient-to-br from-yellow-100 to-yellow-200 rounded-2xl p-8 text-center">
-              <CardContent className="p-0">
-                <img 
-                  src="https://images.unsplash.com/photo-1628088062854-d1870b4553da?ixlib=rb-4.0.3&auto=format&fit=crop&w=200&h=200" 
-                  alt="Dicas de armazenamento de alimentos" 
-                  className="w-24 h-24 mx-auto rounded-full mb-4 object-cover" 
-                />
-                <h3 className="text-lg font-bold text-gray-800 mb-3">Dicas de Armazenamento de Alimentos para bebês</h3>
-                <div className="bg-purple-100 rounded-lg p-2 mt-6">
-                  <p className="text-xs font-semibold text-purple-800">Dani Santiago</p>
-                </div>
-              </CardContent>
-            </Card>
-          </div>
+          <GiftsCarousel />
         </div>
       </section>
 
-      {/* Testimonials Section */}
+      {/* Testimonials Section - Carousel */}
       <section className="py-16 px-4 bg-beige-light">
         <div className="container mx-auto max-w-6xl">
           <h2 className="text-3xl font-bold text-center text-coral mb-12">
@@ -425,57 +590,7 @@ export default function Home() {
             Mais de 10.000 mamães já estão usando o eBook e tendo resultados incríveis! Veja o que algumas delas disseram:
           </p>
           
-          <div className="grid md:grid-cols-3 gap-8">
-            {/* Testimonial 1 */}
-            <Card className="bg-gray-800 rounded-xl p-6 text-white">
-              <CardContent className="p-0">
-                <p className="text-sm mb-4 italic">"Muito obrigada ❤️❤️❤️ Deus abençoe você e sua família!</p>
-                <p className="text-sm mb-4">Minha bebê vai começar agora a alimentação! Estava desesperada sem saber o que fazer...</p>
-                <div className="flex items-center">
-                  <img 
-                    src="https://images.unsplash.com/photo-1494790108755-2616b612b786?ixlib=rb-4.0.3&auto=format&fit=crop&w=60&h=60" 
-                    alt="Maria testimonial" 
-                    className="w-12 h-12 rounded-full mr-3 object-cover" 
-                  />
-                  <div>
-                    <p className="font-semibold text-sm">Maria</p>
-                  </div>
-                </div>
-              </CardContent>
-            </Card>
-            
-            {/* Testimonial 2 */}
-            <Card className="bg-gradient-to-br from-pink-400 to-pink-600 rounded-xl p-6 text-white">
-              <CardContent className="p-0">
-                <p className="text-sm mb-4">É por essas feedbacks que a gente é feliz que só! ❤️ toda mãe deveria ter...</p>
-                <img 
-                  src="https://images.unsplash.com/photo-1555252333-9f8e92e65df9?ixlib=rb-4.0.3&auto=format&fit=crop&w=300&h=200" 
-                  alt="Happy mother and baby" 
-                  className="w-full h-32 object-cover rounded-lg mb-4" 
-                />
-                <p className="text-xs">Acompanhe nosso trabalho no Instagram @comidinhasdobebe</p>
-              </CardContent>
-            </Card>
-            
-            {/* Testimonial 3 */}
-            <Card className="bg-white rounded-xl p-6 border border-gray-200">
-              <CardContent className="p-0">
-                <p className="text-sm text-gray-800 mb-4">Você existe para dar alegrias para as mães desse Brasil!!! Eu estava com muitas dúvidas e agora sei certinha como devo fazer!!! ❤️❤️</p>
-                <p className="text-sm text-gray-600 mb-4">Obrigada! Deu pra pedir muito menos essa de 6 mês pequeno...</p>
-                <p className="text-sm text-gray-600 mb-4">Muito obrigada, vai me ajudar muito pois minha bebé está emagrecendo e os pediatras não tem me coorientado muito bem!! 🙏🙏🙏</p>
-                <div className="flex items-center">
-                  <img 
-                    src="https://images.unsplash.com/photo-1551836022-deb4988cc6c0?ixlib=rb-4.0.3&auto=format&fit=crop&w=60&h=60" 
-                    alt="Ana testimonial" 
-                    className="w-12 h-12 rounded-full mr-3 object-cover" 
-                  />
-                  <div>
-                    <p className="font-semibold text-sm text-gray-800">Ana</p>
-                  </div>
-                </div>
-              </CardContent>
-            </Card>
-          </div>
+          <TestimonialsCarousel />
         </div>
       </section>
 
