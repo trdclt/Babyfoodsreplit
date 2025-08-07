@@ -583,7 +583,6 @@ export default function Home() {
           </div>
         </div>
       </section>
-
       {/* Problem Section */}
       <section className="py-16 px-4 bg-white">
         <div className="container mx-auto max-w-4xl text-center">
@@ -609,7 +608,6 @@ export default function Home() {
           </Card>
         </div>
       </section>
-
       {/* What is Section */}
       <section className="py-16 px-4 bg-beige-light">
         <div className="container mx-auto max-w-6xl">
@@ -664,7 +662,6 @@ export default function Home() {
           </div>
         </div>
       </section>
-
       {/* Preview Section - Carousel */}
       <section className="py-16 px-4 bg-white">
         <div className="container mx-auto max-w-6xl">
@@ -679,7 +676,6 @@ export default function Home() {
           <EBookPreviewCarousel />
         </div>
       </section>
-
       {/* Bonus Section */}
       <section className="py-16 px-4 bg-beige-light">
         <div className="container mx-auto max-w-6xl">
@@ -708,7 +704,6 @@ export default function Home() {
           </div>
         </div>
       </section>
-
       {/* Gifts Section - Carousel */}
       <section className="py-16 px-4 bg-white">
         <div className="container mx-auto max-w-6xl">
@@ -724,7 +719,6 @@ export default function Home() {
           <GiftsCarousel />
         </div>
       </section>
-
       {/* Testimonials Section - Carousel */}
       <section className="py-16 px-4 bg-beige-light">
         <div className="container mx-auto max-w-6xl">
@@ -739,7 +733,6 @@ export default function Home() {
           <TestimonialsCarousel />
         </div>
       </section>
-
       {/* Pricing Section */}
       <section id="offer-section" className="py-16 px-4 bg-white">
         <div className="container mx-auto max-w-4xl text-center">
@@ -759,7 +752,7 @@ export default function Home() {
               </div>
               
               <div className="mb-6">
-                <p className="text-gray-600 line-through text-lg">From $49.00</p>
+                <p className="text-gray-600 line-through text-lg">From $197.00</p>
                 <p className="text-sm text-green-600 font-semibold">71% off</p>
               </div>
               
@@ -786,7 +779,6 @@ export default function Home() {
           </Card>
         </div>
       </section>
-
       {/* Who is this for Section */}
       <section className="py-16 px-4 bg-beige-light">
         <div className="container mx-auto max-w-4xl">
@@ -815,7 +807,6 @@ export default function Home() {
           </Card>
         </div>
       </section>
-
       {/* Guarantee Section */}
       <section className="py-16 px-4 bg-white">
         <div className="container mx-auto max-w-4xl text-center">
@@ -856,7 +847,6 @@ export default function Home() {
           </div>
         </div>
       </section>
-
       {/* Footer */}
       <footer className="py-12 px-4 bg-gray-50 border-t">
         <div className="container mx-auto max-w-4xl text-center">
