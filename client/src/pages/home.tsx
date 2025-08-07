@@ -558,7 +558,7 @@ export default function Home() {
                   
                   <div className="bg-blue-50 border border-blue-200 rounded-lg p-3 mb-6 text-sm text-blue-700">
                     <Receipt className="inline w-4 h-4 text-blue-500 mr-1" />
-                    Want an even better deal? This special price won't last long — grab it while you can!
+                    Want to pay even less? Use the code BELA10 and get a discount!
                   </div>
                   
                   <p className="text-sm text-gray-600 mb-4">
