@@ -3,6 +3,10 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Heart, Baby, Utensils, Clock, Gift, Users, ShieldCheck, Star, CheckCircle, TriangleAlert, Flame, ArrowRight, Receipt, ChevronLeft, ChevronRight } from "lucide-react";
 import useEmblaCarousel from 'embla-carousel-react';
+import seeInsideBook1 from "@assets/See_inside_the_book_1_imagem_1754574373852.png";
+import seeInsideBook2 from "@assets/See_inside_the_book_2_imagem_1754574376194.png";
+import seeInsideBook3 from "@assets/See_inside_the_book_3_imagem_1754574377950.png";
+import seeInsideBook4 from "@assets/See_inside_the_book_4_imagem_1754574380353.png";
 
 // Carousel Components
 const EBookPreviewCarousel = () => {
@@ -13,28 +17,24 @@ const EBookPreviewCarousel = () => {
 
   const recipes = [
     {
-      title: "Rice with vegetables and chicken breast",
-      image: "https://images.unsplash.com/photo-1512058564366-18510be2db19?ixlib=rb-4.0.3&auto=format&fit=crop&w=300&h=600",
-      gradient: "from-purple-400 to-purple-600"
+      title: "Baby's Little Meals",
+      image: seeInsideBook1,
+      gradient: "from-white to-white"
     },
     {
-      title: "Rice with vegetables and chicken breast",
-      ingredients: [
-        "• 2 tablespoons of rice",
-        "• 1/4 cup of carrot", 
-        "• 1/4 cup of zucchini",
-        "• 1 small piece of chicken breast",
-        "• A drizzle of olive oil",
-        "• Mild seasonings to taste"
-      ],
-      steps: "1. Cook the chicken with the vegetables...",
-      gradient: "from-purple-500 to-indigo-600"
+      title: "Homemade Yogurt - Strawberry with Yam",
+      image: seeInsideBook2,
+      gradient: "from-white to-white"
     },
     {
-      title: "Porridge",
-      subtitle: "BANANA WITH OATS",
-      image: "https://images.unsplash.com/photo-1511690656952-34342bb7c2f2?ixlib=rb-4.0.3&auto=format&fit=crop&w=300&h=600",
-      gradient: "from-indigo-500 to-purple-600"
+      title: "Strawberry Yogurt with Yam Recipe",
+      image: seeInsideBook3,
+      gradient: "from-white to-white"
+    },
+    {
+      title: "Porridge - Banana with Oats",
+      image: seeInsideBook4,
+      gradient: "from-white to-white"
     }
   ];
 
@@ -47,31 +47,13 @@ const EBookPreviewCarousel = () => {
         <div className="flex">
           {recipes.map((recipe, index) => (
             <div key={index} className="flex-[0_0_100%] min-w-0 px-2 md:flex-[0_0_50%] lg:flex-[0_0_33.333%]">
-              <Card className={`bg-gradient-to-br ${recipe.gradient} rounded-2xl p-6 text-white h-[600px] relative overflow-hidden aspect-[9/16]`}>
+              <Card className={`bg-gradient-to-br ${recipe.gradient} rounded-2xl p-2 h-[600px] relative overflow-hidden aspect-[9/16] shadow-lg`}>
                 <CardContent className="p-0 h-full flex flex-col">
-                  {recipe.image ? (
-                    <>
-                      <h3 className="text-xl font-bold mb-4">{recipe.title}</h3>
-                      {recipe.subtitle && <p className="text-sm mb-4">{recipe.subtitle}</p>}
-                      <img 
-                        src={recipe.image}
-                        alt={recipe.title}
-                        className="w-full flex-1 object-cover rounded-lg" 
-                      />
-                    </>
-                  ) : (
-                    <div className="text-center h-full flex flex-col">
-                      <h3 className="text-lg font-bold mb-4">{recipe.title}</h3>
-                      <div className="text-sm space-y-2 text-left flex-1">
-                        {recipe.ingredients?.map((ingredient, i) => (
-                          <p key={i}>{ingredient}</p>
-                        ))}
-                      </div>
-                      <div className="mt-4 text-xs">
-                        <p>{recipe.steps}</p>
-                      </div>
-                    </div>
-                  )}
+                  <img 
+                    src={recipe.image}
+                    alt={recipe.title}
+                    className="w-full h-full object-contain rounded-xl carousel-image" 
+                  />
                 </CardContent>
               </Card>
             </div>

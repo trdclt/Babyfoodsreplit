@@ -214,6 +214,12 @@
     margin-right: 1rem;
   }
   
+  /* Better image aspect ratio on mobile */
+  .carousel-image {
+    object-fit: contain;
+    object-position: center;
+  }
+  
   /* Adjust phone mockup size on mobile */
   .phone-mockup {
     width: 280px;
