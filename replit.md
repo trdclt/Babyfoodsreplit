@@ -50,3 +50,9 @@ Preferred communication style: Simple, everyday language.
 - **Database Strategy**: Drizzle ORM chosen for type safety and PostgreSQL compatibility
 - **Development Experience**: Hot reload with Vite, runtime error overlays, and Replit integration
 - **Portuguese Localization**: Application configured for Brazilian Portuguese market with appropriate meta tags and content
+
+## Deployment Configuration
+- **Build Output**: Vite builds frontend to `dist/public/`, backend builds to `dist/`
+- **Deployment Expectation**: Static deployment expects files in `dist/` root directory
+- **Solution**: `deploy-fix.sh` script copies frontend files from `dist/public/` to `dist/` for proper deployment
+- **Usage**: Run `./deploy-fix.sh` instead of `npm run build` for deployment builds
