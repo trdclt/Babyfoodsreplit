@@ -187,23 +187,47 @@ const EBookPreviewCarousel = () => {
 const GiftsCarousel = () => {
   const [emblaRef, emblaApi] = useEmblaCarousel({ 
     loop: true,
-    align: 'center',
+    align: 'start',
     dragFree: true,
-    containScroll: 'trimSnaps'
+    containScroll: false,
+    slidesToScroll: 'auto'
   });
 
   useEffect(() => {
     if (!emblaApi) return;
 
-    const autoScroll = () => {
-      if (emblaApi) {
+    let isScrolling = true;
+    let scrollProgress = 0;
+    
+    const smoothScroll = () => {
+      if (!isScrolling || !emblaApi) return;
+      
+      scrollProgress += 0.002; // Very slow continuous movement
+      
+      if (scrollProgress >= 1) {
+        scrollProgress = 0;
         emblaApi.scrollNext();
+      } else {
+        const currentIndex = emblaApi.selectedScrollSnap();
+        const targetIndex = (currentIndex + 1) % emblaApi.scrollSnapList().length;
+        const progress = scrollProgress;
+        
+        // Smooth interpolation between slides
+        emblaApi.scrollTo(currentIndex + progress, false);
       }
+      
+      requestAnimationFrame(smoothScroll);
     };
 
-    const interval = setInterval(autoScroll, 5000); // Auto-scroll every 5 seconds
+    // Start smooth scrolling after a short delay
+    const startTimer = setTimeout(() => {
+      smoothScroll();
+    }, 1000);
 
-    return () => clearInterval(interval);
+    return () => {
+      clearTimeout(startTimer);
+      isScrolling = false;
+    };
   }, [emblaApi]);
 
   const gifts = [
@@ -234,7 +258,7 @@ const GiftsCarousel = () => {
 
   return (
     <div className="relative">
-      <div className="overflow-hidden" ref={emblaRef}>
+      <div className="overflow-hidden gifts-carousel" ref={emblaRef}>
         <div className="flex">
           {gifts.map((gift, index) => (
             <div key={index} className="flex-[0_0_100%] min-w-0 px-2 md:flex-[0_0_50%] lg:flex-[0_0_33.333%]">
