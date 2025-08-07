@@ -176,21 +176,12 @@
 }
 .embla__container {
   display: flex;
-  transition: transform 0.1s linear;
+  transition: transform 0.8s ease-in-out;
 }
 .embla__slide {
   flex: 0 0 100%;
   min-width: 0;
-}
-
-/* Continuous scrolling for gifts carousel */
-.gifts-carousel .embla__container {
-  transition: transform 0.05s linear;
-  will-change: transform;
-}
-.gifts-carousel .embla__slide {
-  flex: 0 0 100%;
-  min-width: 0;
+  transition: opacity 0.5s ease-in-out;
 }
 
 @media (min-width: 768px) {
