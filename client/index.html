@@ -25,84 +25,85 @@
       defer
     ></script>
 
-    <!-- Video Player Styling -->
+    <!-- Simple Video Player Styling -->
     <style>
-      .video-player {
+      .simple-video-player {
         position: relative;
         width: 100%;
-        max-width: 400px;
-        background: linear-gradient(135deg, #ff6b35, #ff8c69);
-        border-radius: 16px;
-        overflow: hidden;
-        box-shadow: 0 8px 32px rgba(255, 107, 53, 0.3);
-        aspect-ratio: 9/16;
+        max-width: 350px;
+        margin: 0 auto;
+        background: #ff6b35;
+        border-radius: 20px;
+        padding: 20px;
+        box-shadow: 0 10px 30px rgba(255, 107, 53, 0.4);
+        text-align: center;
+        color: white;
       }
       
-      .video-thumbnail {
-        position: absolute;
-        top: 0;
-        left: 0;
+      .video-placeholder {
         width: 100%;
-        height: 100%;
-        background-image: url('https://fast.wistia.com/embed/medias/lv0zfv7mw0/swatch');
-        background-size: cover;
-        background-position: center;
-        cursor: pointer;
-        transition: all 0.3s ease;
+        height: 250px;
+        background: rgba(255, 255, 255, 0.2);
+        border-radius: 15px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        margin-bottom: 15px;
+        position: relative;
+        overflow: hidden;
       }
       
-      .play-button {
-        position: absolute;
-        top: 50%;
-        left: 50%;
-        transform: translate(-50%, -50%);
-        width: 80px;
-        height: 80px;
+      .video-icon {
+        width: 60px;
+        height: 60px;
         background: rgba(255, 255, 255, 0.9);
         border-radius: 50%;
         display: flex;
         align-items: center;
         justify-content: center;
+        margin-bottom: 15px;
         cursor: pointer;
         transition: all 0.3s ease;
-        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
       }
       
-      .play-button:hover {
-        background: rgba(255, 255, 255, 1);
-        transform: translate(-50%, -50%) scale(1.1);
+      .video-icon:hover {
+        background: white;
+        transform: scale(1.1);
       }
       
-      .play-icon {
+      .play-triangle {
         width: 0;
         height: 0;
-        border-left: 20px solid #ff6b35;
-        border-top: 12px solid transparent;
-        border-bottom: 12px solid transparent;
-        margin-left: 4px;
+        border-left: 15px solid #ff6b35;
+        border-top: 10px solid transparent;
+        border-bottom: 10px solid transparent;
+        margin-left: 3px;
       }
       
-      .wistia-container {
-        width: 100%;
-        height: 100%;
-        display: none;
+      .video-text {
+        font-size: 16px;
+        font-weight: 600;
+        color: white;
       }
       
-      .wistia-container.active {
-        display: block;
+      .video-description {
+        font-size: 14px;
+        color: rgba(255, 255, 255, 0.9);
+        margin-top: 10px;
       }
       
       @media (max-width: 768px) {
-        .video-player {
-          max-width: 100%;
-          margin: 0 auto;
+        .simple-video-player {
+          max-width: 90%;
+          padding: 15px;
+        }
+        
+        .video-placeholder {
+          height: 200px;
         }
       }
     </style>
-    
-    <!-- Wistia Script -->
-    <script src="https://fast.wistia.com/embed/medias/lv0zfv7mw0.jsonp" async></script>
-    <script src="https://fast.wistia.com/assets/external/E-v1.js" async></script>
   </head>
   <body>
     <div id="root"></div>

@@ -461,36 +461,22 @@ export default function Home() {
         <div className="container mx-auto max-w-6xl">
           <div className="flex flex-col lg:flex-row items-center gap-12">
             
-            {/* Video Player */}
+            {/* Simple Video Player */}
             <div className="lg:w-1/2 flex justify-center">
-              <div className="relative w-full max-w-md mx-auto">
-                <div className="video-player">
+              <div className="simple-video-player">
+                <div className="video-placeholder">
                   <div 
-                    className="video-thumbnail"
+                    className="video-icon"
                     onClick={() => {
-                      const thumbnail = document.querySelector('.video-thumbnail') as HTMLElement;
-                      const container = document.querySelector('.wistia-container') as HTMLElement;
-                      if (thumbnail && container) {
-                        thumbnail.style.display = 'none';
-                        container.classList.add('active');
-                        // Initialize Wistia player
-                        const wistiaQueue = (window as any)._wq;
-                        if (wistiaQueue) {
-                          wistiaQueue.push({ id: "lv0zfv7mw0", onReady: function(video: any) {
-                            video.play();
-                          }});
-                        }
-                      }
+                      window.open('https://fast.wistia.net/embed/iframe/lv0zfv7mw0?autoPlay=true', '_blank');
                     }}
                   >
-                    <div className="play-button">
-                      <div className="play-icon"></div>
-                    </div>
+                    <div className="play-triangle"></div>
                   </div>
-                  
-                  <div className="wistia-container">
-                    <div className="wistia_embed wistia_async_lv0zfv7mw0" style={{height: '100%', width: '100%'}}></div>
-                  </div>
+                  <div className="video-text">Assista ao Vídeo</div>
+                </div>
+                <div className="video-description">
+                  Descubra receitas nutritivas e saborosas para o seu bebê
                 </div>
               </div>
             </div>
