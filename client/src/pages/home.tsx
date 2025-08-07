@@ -7,6 +7,11 @@ import seeInsideBook1 from "@assets/See_inside_the_book_1_imagem_1754574373852.p
 import seeInsideBook2 from "@assets/See_inside_the_book_2_imagem_1754574376194.png";
 import seeInsideBook3 from "@assets/See_inside_the_book_3_imagem_1754574377950.png";
 import seeInsideBook4 from "@assets/See_inside_the_book_4_imagem_1754574380353.png";
+import testimonial1 from "@assets/1_1754576018725.png";
+import testimonial2 from "@assets/2_1754576018726.png";
+import testimonial3 from "@assets/3_1754576018726.png";
+import testimonial4 from "@assets/4_1754576018726.png";
+import testimonial5 from "@assets/5_1754576018725.png";
 
 // Carousel Components
 const EBookPreviewCarousel = () => {
@@ -168,23 +173,37 @@ const TestimonialsCarousel = () => {
 
   const testimonials = [
     {
-      text: "Thank you so much! God bless you and your work!",
-      author: "My baby will eat",
-      image: "https://images.unsplash.com/photo-1544717297-fa95b6ee9643?ixlib=rb-4.0.3&auto=format&fit=crop&w=300&h=600",
-      bgColor: "bg-black",
-      textColor: "text-white"
+      text: "I made it for my baby this afternoon and he loved it!",
+      author: "Bela Lorenzo",
+      image: testimonial1,
+      bgColor: "bg-white",
+      textColor: "text-gray-800"
     },
     {
-      text: "It's because of feedback like this that we see all our efforts are worth it",
-      author: "Dani's response",
-      image: "https://images.unsplash.com/photo-1590649803974-8c61a01e7bdc?ixlib=rb-4.0.3&auto=format&fit=crop&w=300&h=600",
-      bgColor: "bg-coral",
-      textColor: "text-white"
+      text: "I bought your e-book and loved the recipes, thank you!",
+      author: "Happy Mom",
+      image: testimonial2,
+      bgColor: "bg-white",
+      textColor: "text-gray-800"
     },
     {
-      text: "You deserve a crown for your loving recipes that have helped so many mothers!!! This ebook is amazing!!",
-      author: "Satisfied mother",
-      image: "https://images.unsplash.com/photo-1596459573060-5d732c93fc62?ixlib=rb-4.0.3&auto=format&fit=crop&w=300&h=600",
+      text: "I already bought it and I loved it!! serious love it!",
+      author: "Satisfied Customer",
+      image: testimonial3,
+      bgColor: "bg-white",
+      textColor: "text-gray-800"
+    },
+    {
+      text: "Thanks for the tip, my son wasn't eating any fruit. I made the strawberry yogurt and he loved it.",
+      author: "Grateful Mom",
+      image: testimonial4,
+      bgColor: "bg-white",
+      textColor: "text-gray-800"
+    },
+    {
+      text: "Look, I'm loving everything, I've been making lots of things, we've even been eating haha, thanks for helping!",
+      author: "Bela Lorenzo",
+      image: testimonial5,
       bgColor: "bg-white",
       textColor: "text-gray-800"
     }
@@ -199,19 +218,13 @@ const TestimonialsCarousel = () => {
         <div className="flex">
           {testimonials.map((testimonial, index) => (
             <div key={index} className="flex-[0_0_100%] min-w-0 px-2 md:flex-[0_0_50%] lg:flex-[0_0_33.333%]">
-              <Card className={`${testimonial.bgColor} rounded-2xl p-6 h-[600px] aspect-[9/16] flex flex-col shadow-lg`}>
+              <Card className={`${testimonial.bgColor} rounded-2xl p-2 h-[600px] aspect-[9/16] shadow-lg`}>
                 <CardContent className="p-0 h-full flex flex-col">
-                  <div className={`${testimonial.textColor} flex-1 flex flex-col justify-center`}>
-                    <p className="text-lg italic mb-6">"{testimonial.text}"</p>
-                    <p className="font-semibold">- {testimonial.author}</p>
-                  </div>
-                  {testimonial.image && (
-                    <img 
-                      src={testimonial.image}
-                      alt={testimonial.author}
-                      className="w-full h-40 object-cover rounded-lg mt-4" 
-                    />
-                  )}
+                  <img 
+                    src={testimonial.image}
+                    alt={testimonial.author}
+                    className="w-full h-full object-contain rounded-xl carousel-image" 
+                  />
                 </CardContent>
               </Card>
             </div>
