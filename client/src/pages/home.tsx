@@ -461,64 +461,12 @@ export default function Home() {
         <div className="container mx-auto max-w-6xl">
           <div className="flex flex-col lg:flex-row items-center gap-12">
             
-            {/* Phone Mockup */}
+            {/* Wistia Video */}
             <div className="lg:w-1/2 flex justify-center">
-              <div className="relative">
-                {/* Phone Frame */}
-                <div className="w-80 h-[600px] bg-black rounded-[2.5rem] p-2 shadow-2xl phone-mockup sm:w-80 sm:h-[600px]">
-                  <div className="w-full h-full bg-white rounded-[2rem] overflow-hidden relative">
-                    {/* Phone Screen Content */}
-                    <div className="gradient-coral p-6 text-white text-center">
-                      <div className="bg-white text-coral rounded-full px-3 py-1 text-sm inline-block mb-4">
-                        <Heart className="inline w-4 h-4 mr-1" /> I'm a mother
-                      </div>
-                      
-                      <h2 className="text-xl font-bold mb-4">Baby Foods</h2>
-                      
-                      {/* Baby Character Illustration */}
-                      <img 
-                        src="https://images.unsplash.com/photo-1544717297-fa95b6ee9643?ixlib=rb-4.0.3&auto=format&fit=crop&w=200&h=200" 
-                        alt="Cute baby illustration" 
-                        className="w-24 h-24 mx-auto rounded-full mb-4 object-cover" 
-                      />
-                      
-                      <div className="text-sm space-y-2 mb-6">
-                        <div className="flex justify-between">
-                          <span>• smoothies</span>
-                          <span>• breakfast</span>
-                        </div>
-                        <div className="flex justify-between">
-                          <span>• homemade treats</span>
-                          <span>• snacks</span>
-                        </div>
-                        <div className="flex justify-between">
-                          <span>• finger foods</span>
-                          <span>• vitamins</span>
-                        </div>
-                        <div className="flex justify-between">
-                          <span>• purees</span>
-                          <span>• natural soups</span>
-                        </div>
-                      </div>
-                      
-                      <div className="bg-white text-coral rounded-xl p-4 mb-4">
-                        <p className="font-bold">baby recipes</p>
-                        <p className="text-sm">6 to 12 months</p>
-                      </div>
-                      
-                      <p className="text-sm">Dani Santiago</p>
-                    </div>
-                    
-                    {/* Bottom section of phone */}
-                    <div className="p-4 text-center bg-white">
-                      <div className="bg-coral text-white p-3 rounded-lg mb-3">
-                        <p className="font-bold text-sm">Disclaimer</p>
-                      </div>
-                      <p className="text-xs text-gray-600">
-                        "This e-Book was created based on personal experiences and independent research. The information contained should be viewed as a complement..."
-                      </p>
-                    </div>
-                  </div>
+              <div className="relative w-full max-w-md mx-auto">
+                {/* Video Container with responsive aspect ratio */}
+                <div className="wistia-video-container">
+                  <wistia-player media-id="lv0zfv7mw0" aspect="0.5625"></wistia-player>
                 </div>
               </div>
             </div>

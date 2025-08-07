@@ -24,6 +24,34 @@
       async
       defer
     ></script>
+
+    <!-- Wistia Video Scripts -->
+    <script src="https://fast.wistia.com/player.js" async></script>
+    <script src="https://fast.wistia.com/embed/lv0zfv7mw0.js" async type="module"></script>
+    
+    <!-- Wistia Video Styling -->
+    <style>
+      wistia-player[media-id='lv0zfv7mw0']:not(:defined) { 
+        background: center / contain no-repeat url('https://fast.wistia.com/embed/medias/lv0zfv7mw0/swatch'); 
+        display: block; 
+        filter: blur(5px); 
+        padding-top: 56.25%; /* 16:9 aspect ratio */
+        width: 100%;
+      }
+      .wistia-video-container {
+        position: relative;
+        width: 100%;
+        height: 0;
+        padding-bottom: 56.25%; /* 16:9 aspect ratio */
+      }
+      .wistia-video-container wistia-player {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+      }
+    </style>
   </head>
   <body>
     <div id="root"></div>
