@@ -12,6 +12,84 @@ import testimonial2 from "@assets/2_1754576018726.png";
 import testimonial3 from "@assets/3_1754576018726.png";
 import testimonial4 from "@assets/4_1754576018726.png";
 import testimonial5 from "@assets/5_1754576720635.png";
+import notificationSound from "@assets/bell-ringing-05 (1)_1754577657183.wav";
+
+// Live Purchase Notification Component
+const LivePurchaseNotification = () => {
+  const [notification, setNotification] = useState<{ name: string; show: boolean } | null>(null);
+  
+  const femaleNames = [
+    "Emma", "Olivia", "Ava", "Isabella", "Sophia", "Charlotte", "Mia", "Amelia",
+    "Harper", "Evelyn", "Abigail", "Emily", "Elizabeth", "Mila", "Ella", "Avery",
+    "Sofia", "Camila", "Aria", "Scarlett", "Victoria", "Madison", "Luna", "Grace",
+    "Chloe", "Penelope", "Layla", "Riley", "Zoey", "Nora", "Lily", "Eleanor",
+    "Hannah", "Lillian", "Addison", "Aubrey", "Ellie", "Stella", "Natalie", "Zoe"
+  ];
+
+  const playNotificationSound = () => {
+    const audio = new Audio(notificationSound);
+    audio.volume = 0.3;
+    audio.play().catch(e => console.log('Audio play failed:', e));
+  };
+
+  useEffect(() => {
+    const showNotification = () => {
+      const randomName = femaleNames[Math.floor(Math.random() * femaleNames.length)];
+      setNotification({ name: randomName, show: true });
+      playNotificationSound();
+      
+      // Hide notification after 4 seconds
+      setTimeout(() => {
+        setNotification(prev => prev ? { ...prev, show: false } : null);
+      }, 4000);
+      
+      // Clear notification completely after animation
+      setTimeout(() => {
+        setNotification(null);
+      }, 4500);
+    };
+
+    // Show first notification after 3 seconds
+    const initialTimer = setTimeout(showNotification, 3000);
+    
+    // Then show notifications every 15-25 seconds
+    const intervalTimer = setInterval(() => {
+      const randomDelay = Math.random() * 10000 + 15000; // 15-25 seconds
+      setTimeout(showNotification, randomDelay);
+    }, 25000);
+
+    return () => {
+      clearTimeout(initialTimer);
+      clearInterval(intervalTimer);
+    };
+  }, []);
+
+  if (!notification) return null;
+
+  return (
+    <div 
+      className={`fixed top-4 right-4 z-50 transition-all duration-500 transform ${
+        notification.show 
+          ? 'translate-x-0 opacity-100' 
+          : 'translate-x-full opacity-0'
+      }`}
+    >
+      <div className="bg-white rounded-lg shadow-lg border-l-4 border-coral p-4 max-w-sm">
+        <div className="flex items-center">
+          <div className="flex-shrink-0">
+            <div className="w-3 h-3 bg-green-500 rounded-full animate-pulse"></div>
+          </div>
+          <div className="ml-3">
+            <p className="text-sm font-medium text-gray-900">
+              <span className="font-semibold">{notification.name}</span> just purchased the eBook
+            </p>
+            <p className="text-xs text-gray-500 mt-1">A few seconds ago</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+};
 
 // Carousel Components
 const EBookPreviewCarousel = () => {
@@ -305,6 +383,7 @@ export default function Home() {
 
   return (
     <div className="font-poppins bg-beige-light text-gray-800">
+      <LivePurchaseNotification />
       {/* Hero Section */}
       <section className="relative overflow-hidden bg-gradient-to-br from-beige-light to-warm-gray py-12 px-4">
         <div className="container mx-auto max-w-6xl">
