@@ -43,14 +43,47 @@
         width: 100%;
         max-width: 400px;
         margin: 0 auto;
-        border-radius: 12px;
+        padding: 12px;
+        background: #1a1a1a;
+        border-radius: 36px;
         overflow: hidden;
-        box-shadow: 0 8px 32px rgba(255, 107, 53, 0.3);
+        box-shadow: 0 12px 40px rgba(0, 0, 0, 0.4), 0 4px 16px rgba(0, 0, 0, 0.2);
+      }
+      
+      .iphone-frame {
+        position: relative;
+        background: #1a1a1a;
+        border-radius: 30px;
+        padding: 8px;
+        overflow: hidden;
+      }
+      
+      .iphone-screen {
+        position: relative;
+        border-radius: 24px;
+        overflow: hidden;
+        background: #000;
       }
       
       wistia-player {
         width: 100%;
-        border-radius: 12px;
+        border-radius: 24px;
+        overflow: hidden;
+      }
+      
+      /* iPhone notch effect */
+      .iphone-frame::before {
+        content: '';
+        position: absolute;
+        top: 8px;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 120px;
+        height: 28px;
+        background: #1a1a1a;
+        border-radius: 0 0 16px 16px;
+        z-index: 10;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
       }
       
       @media (max-width: 768px) {

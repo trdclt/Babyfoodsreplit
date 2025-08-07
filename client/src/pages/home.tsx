@@ -461,14 +461,18 @@ export default function Home() {
         <div className="container mx-auto max-w-6xl">
           <div className="flex flex-col lg:flex-row items-center gap-12">
             
-            {/* Wistia Video Player */}
+            {/* Wistia Video Player with iPhone Frame */}
             <div className="lg:w-1/2 flex justify-center">
               <div className="wistia-video-container">
-                <wistia-player 
-                  media-id="lv0zfv7mw0" 
-                  aspect="0.5625"
-                  autoplay
-                ></wistia-player>
+                <div className="iphone-frame">
+                  <div className="iphone-screen">
+                    <div 
+                      dangerouslySetInnerHTML={{
+                        __html: `<wistia-player media-id="lv0zfv7mw0" aspect="0.5625" autoplay></wistia-player>`
+                      }}
+                    />
+                  </div>
+                </div>
               </div>
             </div>
             
