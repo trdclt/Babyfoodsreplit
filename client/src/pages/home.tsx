@@ -13,6 +13,9 @@ import testimonial3 from "@assets/3_1754576018726.png";
 import testimonial4 from "@assets/4_1754576018726.png";
 import testimonial5 from "@assets/5_1754576720635.png";
 import notificationSound from "@assets/bell-ringing-05 (1)_1754577657183.wav";
+import bonus1 from "@assets/Untitled_design_13_1754584641752.png";
+import bonus2 from "@assets/Untitled_design_14_1754584641752.png";
+import bonus3 from "@assets/Untitled_design_12_1754584641753.png";
 
 // Live Purchase Notification Component
 const LivePurchaseNotification = () => {
@@ -184,29 +187,45 @@ const EBookPreviewCarousel = () => {
 const GiftsCarousel = () => {
   const [emblaRef, emblaApi] = useEmblaCarousel({ 
     loop: true,
-    align: 'center'
+    align: 'center',
+    dragFree: true,
+    containScroll: 'trimSnaps'
   });
+
+  useEffect(() => {
+    if (!emblaApi) return;
+
+    const autoScroll = () => {
+      if (emblaApi) {
+        emblaApi.scrollNext();
+      }
+    };
+
+    const interval = setInterval(autoScroll, 5000); // Auto-scroll every 5 seconds
+
+    return () => clearInterval(interval);
+  }, [emblaApi]);
 
   const gifts = [
     {
-      title: "Healthy Substitutions List for Babies",
-      subtitle: "6 to 12 months",
-      image: "https://images.unsplash.com/photo-1560769629-975ec94e6a86?ixlib=rb-4.0.3&auto=format&fit=crop&w=300&h=600",
+      title: "Baby Feeding Plan",
+      subtitle: "from 6 to 12 Months",
+      image: bonus1,
       gradient: "from-cyan-100 to-cyan-200",
-      author: "Dani Santiago"
+      author: "Bela Lorenzo"
     },
     {
-      title: "Baby Meal Plan",
-      subtitle: "6 to 12 months",
-      image: "https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?ixlib=rb-4.0.3&auto=format&fit=crop&w=300&h=600",
+      title: "Baby Feeding Plan",
+      subtitle: "from 6 to 12 Months", 
+      image: bonus2,
       gradient: "from-green-100 to-green-200",
-      author: "Dani Santiago"
+      author: "Bela Lorenzo"
     },
     {
-      title: "Baby Food Storage Tips",
-      image: "https://images.unsplash.com/photo-1628088062854-d1870b4553da?ixlib=rb-4.0.3&auto=format&fit=crop&w=300&h=600",
+      title: "Tips for Storing Baby Food",
+      image: bonus3,
       gradient: "from-yellow-100 to-yellow-200",
-      author: "Dani Santiago"
+      author: "Bela Lorenzo"
     }
   ];
 
@@ -219,18 +238,13 @@ const GiftsCarousel = () => {
         <div className="flex">
           {gifts.map((gift, index) => (
             <div key={index} className="flex-[0_0_100%] min-w-0 px-2 md:flex-[0_0_50%] lg:flex-[0_0_33.333%]">
-              <Card className={`bg-gradient-to-br ${gift.gradient} rounded-2xl p-8 text-center h-[600px] aspect-[9/16] flex flex-col`}>
+              <Card className="bg-white rounded-2xl p-2 h-[600px] aspect-[9/16] shadow-lg">
                 <CardContent className="p-0 h-full flex flex-col">
                   <img 
                     src={gift.image}
                     alt={gift.title}
-                    className="w-24 h-24 mx-auto rounded-full mb-4 object-cover" 
+                    className="w-full h-full object-contain rounded-xl carousel-image" 
                   />
-                  <h3 className="text-lg font-bold text-gray-800 mb-3 flex-1 flex items-center justify-center">{gift.title}</h3>
-                  {gift.subtitle && <p className="text-sm text-gray-600 mb-4">{gift.subtitle}</p>}
-                  <div className="bg-purple-100 rounded-lg p-2 mt-auto">
-                    <p className="text-xs font-semibold text-purple-800">{gift.author}</p>
-                  </div>
                 </CardContent>
               </Card>
             </div>
