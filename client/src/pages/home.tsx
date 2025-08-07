@@ -461,23 +461,14 @@ export default function Home() {
         <div className="container mx-auto max-w-6xl">
           <div className="flex flex-col lg:flex-row items-center gap-12">
             
-            {/* Simple Video Player */}
+            {/* Wistia Video Player */}
             <div className="lg:w-1/2 flex justify-center">
-              <div className="simple-video-player">
-                <div className="video-placeholder">
-                  <div 
-                    className="video-icon"
-                    onClick={() => {
-                      window.open('https://fast.wistia.net/embed/iframe/lv0zfv7mw0?autoPlay=true', '_blank');
-                    }}
-                  >
-                    <div className="play-triangle"></div>
-                  </div>
-                  <div className="video-text">Assista ao Vídeo</div>
-                </div>
-                <div className="video-description">
-                  Descubra receitas nutritivas e saborosas para o seu bebê
-                </div>
+              <div className="wistia-video-container">
+                <wistia-player 
+                  media-id="lv0zfv7mw0" 
+                  aspect="0.5625"
+                  autoplay
+                ></wistia-player>
               </div>
             </div>
             
