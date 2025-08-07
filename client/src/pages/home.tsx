@@ -556,7 +556,8 @@ export default function Home() {
                     onClick={scrollToOffer}
                     className="w-full bg-coral hover:bg-coral-dark text-white font-bold py-4 px-6 rounded-xl text-lg transition-colors duration-300 shadow-lg cta-button"
                   >
-                    I WANT TO TRANSFORM MY BABY'S FEEDING
+                    <span className="hidden sm:inline">I WANT TO TRANSFORM MY BABY'S FEEDING</span>
+                    <span className="sm:hidden">TRANSFORM BABY'S FEEDING</span>
                   </Button>
                 </CardContent>
               </Card>
@@ -759,7 +760,8 @@ export default function Home() {
               
               <Button className="w-full bg-coral hover:bg-coral-dark text-white font-bold py-4 px-6 rounded-xl text-lg transition-colors duration-300 shadow-lg mb-4 cta-button">
                 <Heart className="inline w-5 h-5 mr-2" />
-                I WANT THE RECIPES NOW!
+                <span className="hidden sm:inline">I WANT THE RECIPES NOW!</span>
+                <span className="sm:hidden">GET RECIPES NOW!</span>
                 <ArrowRight className="inline w-5 h-5 ml-2" />
               </Button>
               
@@ -833,7 +835,8 @@ export default function Home() {
               onClick={scrollToOffer}
               className="bg-coral hover:bg-coral-dark text-white font-bold py-4 px-8 rounded-xl text-lg transition-colors duration-300 shadow-lg cta-button w-full sm:w-auto"
             >
-              START TRANSFORMING YOUR BABY'S FEEDING
+              <span className="hidden sm:inline">START TRANSFORMING YOUR BABY'S FEEDING</span>
+              <span className="sm:hidden">START TRANSFORMING</span>
               <ArrowRight className="inline w-5 h-5 ml-2" />
             </Button>
           </div>

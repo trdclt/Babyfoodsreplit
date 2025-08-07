@@ -228,10 +228,11 @@
     height: 560px;
   }
   
-  /* Better button spacing */
+  /* Better button spacing and text sizing */
   .cta-button {
-    font-size: 1rem;
-    padding: 1rem 1.5rem;
+    font-size: 0.875rem;
+    padding: 1rem 1rem;
+    line-height: 1.2;
   }
   
   /* Card improvements for mobile */
